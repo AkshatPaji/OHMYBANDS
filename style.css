@@ -54,6 +54,13 @@ main {
     text-transform: uppercase;
 }
 
+.subheading {
+    font-size: 15px;
+    text-transform: uppercase;
+    margin: 0;
+}
+
+
 .header {
     display: flex;
     align-items: center;
@@ -155,6 +162,91 @@ main {
 .lookup-input input[type="button"]:hover {
     background-color: black;
     color: white;
+}
+
+.digit-section {
+    margin-top: 10px;
+}
+
+.digit-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.selected-colour {
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.colour-options {
+    display: flex;
+    gap: 7px;
+}
+
+.colour-options input {
+    display: none;
+}
+
+.colour-options label {
+    width: 26px;
+    height: 26px;
+    border: 2px solid black;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+.colour-options input:checked + label {
+    outline: 3px solid black;
+    outline-offset: 2px;
+}
+
+.black {
+    background-color: #000000;
+}
+
+.brown {
+    background-color: #79502e;
+}
+
+.red {
+    background-color: #df2929;
+}
+
+.orange {
+    background-color: #f47716;
+}
+
+.yellow {
+    background-color: #f5d323;
+}
+
+.green {
+    background-color: #159e50;
+}
+
+.blue {
+    background-color: #2864dc;
+}
+
+.violet {
+    background-color: #8736db;
+}
+
+.gray {
+    background-color: #858995;
+}
+
+.white {
+    background-color: #ffffff;
+}
+
+.gold {
+    background-color: #ffd700;
+}
+
+.silver {
+    background-color: #c0c0c0;
 }
 
 .preview-container {
