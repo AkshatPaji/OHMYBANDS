@@ -53,6 +53,31 @@ const colourOptions = document.querySelectorAll('.colour-options input[type="rad
 function updateColourLabels() {
     const digitSections = document.querySelectorAll(".digit-section > div");
 
+    const multiplierValues = {
+        1: "x10",
+        2: "x100",
+        3: "x1,000",
+        4: "x10,000",
+        5: "x100,000",
+        6: "x1,000,000",
+        7: "x10,000,000",
+        8: "x100,000,000",
+        9: "x1,000,000,000",
+        10: "x0.1",
+        11: "x0.01"
+    };
+
+    const toleranceValues = {
+        1: "1%",
+        2: "2%",
+        3: "0.5%",
+        4: "0.25%",
+        5: "0.1%",
+        6: "0.05%",
+        7: "5%",
+        8: "10%"
+    };
+
     for (const section of digitSections) {
         const selectedInput = section.querySelector('input[type="radio"]:checked');
         const colourLabel = section.querySelector(".selected-colour");
@@ -60,7 +85,16 @@ function updateColourLabels() {
         if (!selectedInput || !colourLabel) continue;
 
         const colour = colourNames[selectedInput.value];
-        colourLabel.textContent = `${colour} (${selectedInput.value})`;
+
+        if (section.classList.contains("multiplyer-section")) {
+            colourLabel.textContent = `${colour} (${multiplierValues[selectedInput.value]})`;
+        }
+        else if (section.classList.contains("tolerance-section")) {
+            colourLabel.textContent = `${colour} (${toleranceValues[selectedInput.value]})`;
+        }
+        else {
+            colourLabel.textContent = `${colour} (${selectedInput.value})`;
+        }
     }
 }
 
