@@ -178,7 +178,7 @@ main {
 }
 
 .selected-colour {
-    font-size: 13px;
+    font-size: 15px;
     font-weight: bold;
 }
 
@@ -290,4 +290,43 @@ main {
     grid-column: 2;
     grid-row: 2;
     align-self: stretch;
+}
+
+.result-display {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.result-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: inherit;
+    font-size: 15px;
+    text-transform: uppercase;
+    table-layout: fixed;
+}
+
+.result-table th,
+.result-table td {
+    border: 2px solid black;
+    padding: 14px 12px;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+.result-table th {
+    background-color: rgb(210, 210, 210);
+    font-weight: bold;
+    width: 55%;
+}
+
+.result-table td {
+    background-color: rgb(245, 245, 245);
+    font-weight: bold;
+    text-align: right;
+}
+
+.result-table tr:hover td,
+.result-table tr:hover th {
+    background-color: white;
 }
