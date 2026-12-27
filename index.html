@@ -22,15 +22,26 @@
                 <h1 class="heading">Configure</h1>
 
                 <div class="band-options">
-                    <input type="radio" id="four-band" name="band" value="4" checked>
+                    <input type="radio" id="four-band" name="band" value="4" checked class="band-option">
                     <label for="four-band">4-Band</label>
 
-                    <input type="radio" id="five-band" name="band" value="5">
+                    <input type="radio" id="five-band" name="band" value="5" class="band-option">
                     <label for="five-band">5-Band</label>
                 </div>
             </div>
 
             <hr class="divider">
+
+            <div class="reverse-lookup">
+                <label for="reverse-lookup">Reverse Lookup (Value -> Colors)</label>
+
+                <div class="lookup-input">
+                    <input type="text" id="reverse-lookup" placeholder="such as 470, 10k, 3.7k, 1.5M">
+                    <input type="button" value="Apply" id="apply-button">
+                </div>
+
+                <hr class="divider">
+            </div>
 
         </div>
 
@@ -38,7 +49,6 @@
 
             <div class="header">
                 <h1 class="heading">Preview</h1>
-
             </div>
 
             <hr class="divider">
@@ -49,11 +59,10 @@
 
             <div class="header">
                 <h1 class="heading">Result</h1>
-
             </div>
 
             <hr class="divider">
-            
+
         </div>
     </main>
 
