@@ -1,3 +1,4 @@
+
 body {
     background-color: rgb(190, 190, 190);
     font-family: jetbrains-mono, monospace;
@@ -22,6 +23,7 @@ body {
     margin-left: 5%;
     float: left;
 }
+
 .subtitle {
     font-size: 35px;
     margin-right: 5%;
@@ -47,13 +49,63 @@ main {
     padding-top: 1%;
     padding-bottom: 1%;
 }
-    
+
+.heading {
+    font-size: 20px;
+    margin: 1%;
+    text-transform: uppercase;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.header .heading {
+    font-size: 25px;
+}
+
 .configure-container {
     background-color: rgb(230, 230, 230);
     border: 2px solid rgb(0, 0, 0);
     border-radius: 3px;
     padding: 2%;
     grid-row: 1 / 3;
+}
+
+.band-options {
+    display: flex;
+    gap: 8px;
+}
+
+.band-options input {
+    display: none;
+}
+
+.band-options label {
+    padding: 10px 16px;
+    border: 2px solid black;
+    border-radius: 3px;
+    background-color: white;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin: 0;
+}
+
+.band-options input:checked + label {
+    background-color: black;
+    color: white;
+}
+
+.configure-container input {
+    width: 100%;
+    padding: 5px;
+    margin-bottom: 5px;
+    border: 1px solid rgb(0, 0, 0);
+    border-radius: 3px;
 }
 
 .preview-container {
