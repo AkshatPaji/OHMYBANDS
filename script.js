@@ -20,6 +20,10 @@ for (const option of bandOptions) {
             thirdBand.style.display = "block";
         }
 
+        updateColourLabels();
+        updateResistor();
+        calculateResistance();
+
     });
 }
 
@@ -161,6 +165,134 @@ function formatResistance(value) {
 
     return `${Number(value.toFixed(3))} Ω`;
 }
+
+function selectColour(inputName, value) {
+
+    const option = document.querySelector(
+        `input[name="${inputName}"][value="${value}"]`
+    );
+
+    if (!option) {
+        return false;
+    }
+
+    option.checked = true;
+    return true;
+}
+
+const lookupInput = document.getElementById("reverse-lookup");
+const applyButton = document.getElementById("apply-button");
+
+function parseResistance(value) {
+
+    value = value.trim().toLowerCase();
+
+    let multiplier = 1;
+
+    if (value.endsWith("k")) {
+        multiplier = 1000;
+        value = value.slice(0, -1);
+    }
+    else if (value.endsWith("m")) {
+        multiplier = 1000000;
+        value = value.slice(0, -1);
+    }
+
+    if (value === "") {
+        return null;
+    }
+
+    const resistance = Number(value) * multiplier;
+
+    if (!Number.isFinite(resistance) || resistance <= 0) {
+        return null;
+    }
+
+    return resistance;
+}
+
+function resistanceToBands(resistance) {
+
+    const bandType = document.querySelector('input[name="band"]:checked').value;
+    const digitCount = bandType === "4" ? 2 : 3;
+
+    const digitNames = [
+        "first-digit",
+        "second-digit",
+        "third-digit"
+    ];
+
+    for (const [key, multiplier] of Object.entries(multiplierValues)) {
+
+        const digits = resistance / multiplier;
+
+        if (!Number.isInteger(digits)) continue;
+
+        const digitString = digits.toString();
+
+        if (digitString.length !== digitCount) continue;
+
+        if (digitString[0] === "0") continue;
+
+        let valid = true;
+
+        for (let i = 0; i < digitCount; i++) {
+            if (!selectColour(digitNames[i], Number(digitString[i]))) {
+                valid = false;
+                break;
+            }
+        }
+
+        if (!valid) continue;
+
+        if (!selectColour("multiplyer-digit", key)) {
+            continue;
+        }
+
+        return true;
+    }
+
+    return false;
+}
+
+applyButton.addEventListener("click", function() {
+
+    const resistance = parseResistance(lookupInput.value);
+
+    if (resistance === null) {
+        alert("Enter a valid resistance value!");
+        return;
+    }
+
+    let success = false;
+
+    document.getElementById("four-band").checked = true;
+
+    thirdDigitSection.style.display = "none";
+    thirdBand.style.display = "none";
+
+    success = resistanceToBands(resistance);
+
+    if (!success) {
+
+        document.getElementById("five-band").checked = true;
+
+        thirdDigitSection.style.display = "block";
+        thirdBand.style.display = "block";
+
+        success = resistanceToBands(resistance);
+    }
+
+    if (!success) {
+        alert("This resistance cannot be represented!");
+        return;
+    }
+
+    updateColourLabels();
+    updateResistor();
+    calculateResistance();
+
+});
 
 function calculateResistance() {
     const bandType = document.querySelector('input[name="band"]:checked').value;
