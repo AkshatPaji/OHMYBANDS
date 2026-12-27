@@ -300,7 +300,7 @@ main {
     width: 100%;
     border-collapse: collapse;
     font-family: inherit;
-    font-size: 15px;
+    font-size: 18px;
     text-transform: uppercase;
     table-layout: fixed;
 }
@@ -308,7 +308,7 @@ main {
 .result-table th,
 .result-table td {
     border: 2px solid black;
-    padding: 14px 12px;
+    padding: 10px;
     text-align: left;
     overflow-wrap: anywhere;
 }
