@@ -149,6 +149,19 @@ for (const option of colourOptions) {
 updateColourLabels();
 updateResistor();
 
+function formatResistance(value) {
+
+    if (value >= 1000000) {
+        return `${Number((value / 1000000).toFixed(3))} MΩ`;
+    }
+
+    if (value >= 1000) {
+        return `${Number((value / 1000).toFixed(3))} kΩ`;
+    }
+
+    return `${Number(value.toFixed(3))} Ω`;
+}
+
 function calculateResistance() {
     const bandType = document.querySelector('input[name="band"]:checked').value;
 
@@ -173,10 +186,10 @@ function calculateResistance() {
     const minimum = resistance - (resistance * tolerancePercentage / 100);
     const maximum = resistance + (resistance * tolerancePercentage / 100);
 
-    document.getElementById("resistance-value").textContent = `${resistance} Ω`;
+    document.getElementById("resistance-value").textContent = formatResistance(resistance);
     document.getElementById("tolerance-value").textContent = `± ${tolerancePercentage}%`;
-    document.getElementById("min-value").textContent = `${minimum} Ω`;
-    document.getElementById("max-value").textContent = `${maximum} Ω`;
+    document.getElementById("min-value").textContent = formatResistance(minimum);
+    document.getElementById("max-value").textContent = formatResistance(maximum);
 }
 
 calculateResistance();
