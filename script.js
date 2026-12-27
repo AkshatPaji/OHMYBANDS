@@ -62,6 +62,17 @@ const multiplierValues = {
     11: 0.01
 };
 
+const toleranceValues = {
+    1: 1,
+    2: 2,
+    3: 0.5,
+    4: 0.25,
+    5: 0.1,
+    6: 0.05,
+    7: 5,
+    8: 10
+};
+
 const colourOptions = document.querySelectorAll('.colour-options input[type="radio"]');
 
 function updateColourLabels() {
@@ -145,6 +156,7 @@ function calculateResistance() {
     const secondDigit = document.querySelector('input[name="second-digit"]:checked').value;
     const thirdDigit = document.querySelector('input[name="third-digit"]:checked').value;
     const multiplier = document.querySelector('input[name="multiplyer-digit"]:checked').value;
+    const tolerance = document.querySelector('input[name="tolerance-digit"]:checked').value;
 
     let digits;
 
@@ -156,9 +168,15 @@ function calculateResistance() {
     }
 
     const resistance = Number(digits) * multiplierValues[multiplier];
+    const tolerancePercentage = toleranceValues[tolerance];
+
+    const minimum = resistance - (resistance * tolerancePercentage / 100);
+    const maximum = resistance + (resistance * tolerancePercentage / 100);
 
     document.getElementById("resistance-value").textContent = `${resistance} Ω`;
+    document.getElementById("tolerance-value").textContent = `± ${tolerancePercentage}%`;
+    document.getElementById("min-value").textContent = `${minimum} Ω`;
+    document.getElementById("max-value").textContent = `${maximum} Ω`;
 }
 
 calculateResistance();
-
