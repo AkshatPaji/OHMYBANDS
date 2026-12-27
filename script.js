@@ -1,22 +1,11 @@
 const bandOptions = document.querySelectorAll('input[name="band"]');
 const thirdDigitSection = document.querySelector('.third-digit-section');
 
-for (const option of bandOptions) {
-    option.addEventListener("change", function() {
+const thirdBand = document.getElementById("band-three");
 
-        if (this.value === "4") {
-            thirdDigitSection.style.display = "none";
-        } 
-        else {
-            thirdDigitSection.style.display = "block";
-        }
-
-    });
-}
 
 thirdDigitSection.style.display = "none";
-
-const thirdBand = document.getElementById("band-three");
+thirdBand.style.display = "none";
 
 for (const option of bandOptions) {
     option.addEventListener("change", function() {
@@ -32,3 +21,5 @@ for (const option of bandOptions) {
 
     });
 }
+
+thirdDigitSection.style.display = "none";
