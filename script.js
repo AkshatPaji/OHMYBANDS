@@ -48,24 +48,25 @@ const resistorBands = [
     ["tolerance-digit", "band-five"]
 ];
 
+const multiplierValues = {
+    1: 10,
+    2: 100,
+    3: 1000,
+    4: 10000,
+    5: 100000,
+    6: 1000000,
+    7: 10000000,
+    8: 100000000,
+    9: 1000000000,
+    10: 0.1,
+    11: 0.01
+};
+
 const colourOptions = document.querySelectorAll('.colour-options input[type="radio"]');
 
 function updateColourLabels() {
+    
     const digitSections = document.querySelectorAll(".digit-section > div");
-
-    const multiplierValues = {
-        1: "x10",
-        2: "x100",
-        3: "x1,000",
-        4: "x10,000",
-        5: "x100,000",
-        6: "x1,000,000",
-        7: "x10,000,000",
-        8: "x100,000,000",
-        9: "x1,000,000,000",
-        10: "x0.1",
-        11: "x0.01"
-    };
 
     const toleranceValues = {
         1: "1%",
@@ -130,8 +131,34 @@ for (const option of colourOptions) {
     option.addEventListener("change", function() {
         updateColourLabels();
         updateResistor();
+        calculateResistance();
     });
 }
 
 updateColourLabels();
 updateResistor();
+
+function calculateResistance() {
+    const bandType = document.querySelector('input[name="band"]:checked').value;
+
+    const firstDigit = document.querySelector('input[name="first-digit"]:checked').value;
+    const secondDigit = document.querySelector('input[name="second-digit"]:checked').value;
+    const thirdDigit = document.querySelector('input[name="third-digit"]:checked').value;
+    const multiplier = document.querySelector('input[name="multiplyer-digit"]:checked').value;
+
+    let digits;
+
+    if (bandType === "4") {
+        digits = firstDigit + secondDigit;
+    } 
+    else {
+        digits = firstDigit + secondDigit + thirdDigit;
+    }
+
+    const resistance = Number(digits) * multiplierValues[multiplier];
+
+    document.getElementById("resistance-value").textContent = `${resistance} Ω`;
+}
+
+calculateResistance();
+
